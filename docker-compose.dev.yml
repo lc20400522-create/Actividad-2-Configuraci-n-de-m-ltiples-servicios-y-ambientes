@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    volumes:
+      - ./src:/app/src
+    restart: unless-stopped
+
+  db:
+    volumes:
+      - dev_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  dev_data:

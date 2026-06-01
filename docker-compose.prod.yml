@@ -1,0 +1,13 @@
+services:
+  api:
+    restart: always
+    environment:
+      - NODE_ENV=production
+
+  db:
+    restart: always
+    volumes:
+      - prod_data:/var/lib/postgresql/data
+
+volumes:
+  prod_data:
